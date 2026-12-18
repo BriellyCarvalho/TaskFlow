@@ -1,0 +1,4 @@
+Flask
+pytest
+PyMySql 
+python-dotenv

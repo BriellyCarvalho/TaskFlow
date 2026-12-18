@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de tarefas | TaskFlow</title>
+</head>
+<body>
+
+    <h1>TaskFlow</h1>
+    <h2>Tarefas cadastradas</h2>
+
+    <a href="{{ url_for('tarefas.cadastrar') }}">
+        Cadastrar nova tarefa
+    </a>
+
+    {% if tarefas %}
+        {% for tarefa in tarefas %}
+            <hr>
+
+            <h3>{{ tarefa.titulo }}</h3>
+            <p>{{ tarefa.descricao or 'Sem descrição' }}</p>
+            <p>Status: {{ tarefa.status }}</p>
+            <p>Criada em: {{ tarefa.data_criacao }}</p>
+
+            <a href="{{ url_for('tarefas.editar', id=tarefa.id) }}">
+                Editar tarefa
+            </a>
+
+            <form
+                method="POST"
+                action="{{ url_for('tarefas.excluir', id=tarefa.id) }}"
+                onsubmit="return confirm('Tem certeza que deseja excluir esta tarefa?');"
+            >
+                <button type="submit">Excluir tarefa</button>
+            </form>
+
+        {% endfor %}
+    {% else %}
+        <p>Nenhuma tarefa cadastrada.</p>
+    {% endif %}
+
+</body>
+</html>

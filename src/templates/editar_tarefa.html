@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar tarefa | TaskFlow</title>
+</head>
+<body>
+
+    <h1>TaskFlow</h1>
+    <h2>Editar tarefa</h2>
+
+    <form method="POST">
+
+        <label for="titulo">Título:</label>
+        <input
+            type="text"
+            id="titulo"
+            name="titulo"
+            value="{{ tarefa.titulo }}"
+            maxlength="150"
+            required
+        >
+
+        <br><br>
+
+        <label for="descricao">Descrição:</label>
+        <textarea
+            id="descricao"
+            name="descricao"
+            rows="4"
+        >{{ tarefa.descricao or '' }}</textarea>
+
+        <br><br>
+
+        <label for="status">Status:</label>
+        <select id="status" name="status">
+            <option value="A Fazer" {% if tarefa.status == 'A Fazer' %}selected{% endif %}>A Fazer</option>
+            <option value="Em Andamento" {% if tarefa.status == 'Em Andamento' %}selected{% endif %}>Em Andamento</option>
+            <option value="Concluída" {% if tarefa.status == 'Concluída' %}selected{% endif %}>Concluída</option>
+        </select>
+
+        <br><br>
+
+        <button type="submit">Salvar alterações</button>
+
+    </form>
+
+    <br>
+
+    <a href="{{ url_for('tarefas.listar') }}">Voltar para tarefas</a>
+
+</body>
+</html>

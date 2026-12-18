@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar tarefa | TaskFlow</title>
+</head>
+<body>
+
+    <h1>TaskFlow</h1>
+    <h2>Cadastrar nova tarefa</h2>
+
+    <form method="POST">
+
+        <label for="titulo">Título da tarefa:</label>
+        <input
+            type="text"
+            id="titulo"
+            name="titulo"
+            maxlength="150"
+            required
+        >
+
+        <br><br>
+
+        <label for="descricao">Descrição:</label>
+        <textarea
+            id="descricao"
+            name="descricao"
+            rows="4"
+        ></textarea>
+
+        <br><br>
+
+        <label for="status">Status:</label>
+        <select id="status" name="status" required>
+            <option value="A Fazer">A Fazer</option>
+            <option value="Em Andamento">Em Andamento</option>
+            <option value="Concluída">Concluída</option>
+        </select>
+
+        <br><br>
+
+        <button type="submit">Cadastrar tarefa</button>
+
+    </form>
+
+    <br>
+
+    <a href="{{ url_for('tarefas.listar') }}">Ver tarefas cadastradas</a>
+
+</body>
+</html>
